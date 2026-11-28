@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jamalesmaily/ravik-motion-doctor/blob/main/schema/animation.schema.json",
+  "title": "Ravik Motion Doctor sampled animation",
+  "description": "Frame-sampled 3D animation data. The analyzer additionally requires frame times to be either present for every frame or absent for every frame, and checks that supplied times increase.",
+  "type": "object",
+  "required": ["fps", "frames"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Optional producer-defined format version."
+    },
+    "fps": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Sampling rate used when per-frame time is omitted."
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/frame" }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "vector3": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number" },
+        { "type": "number" },
+        { "type": "number" }
+      ],
+      "items": false
+    },
+    "contacts": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        {
+          "type": "object",
+          "additionalProperties": { "type": "boolean" }
+        }
+      ]
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "position": { "$ref": "#/$defs/vector3" },
+        "target": { "$ref": "#/$defs/vector3" }
+      },
+      "additionalProperties": true
+    },
+    "frame": {
+      "type": "object",
+      "required": ["joints"],
+      "properties": {
+        "time": { "type": "number", "minimum": 0 },
+        "joints": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/vector3" }
+        },
+        "contacts": { "$ref": "#/$defs/contacts" },
+        "camera": { "$ref": "#/$defs/camera" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

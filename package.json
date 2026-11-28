@@ -1,0 +1,32 @@
+{
+  "name": "ravik-motion-doctor",
+  "version": "0.1.0",
+  "description": "Dependency-free motion QA for sampled 3D animation data.",
+  "license": "MIT",
+  "main": "src/ravik-motion-doctor.js",
+  "browser": "src/ravik-motion-doctor.js",
+  "bin": {
+    "ravik-motion-doctor": "bin/ravik-motion-doctor.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schema",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/ravik-motion-doctor.js check fixtures/healthy-walk.json"
+  },
+  "keywords": [
+    "animation",
+    "motion-capture",
+    "qa",
+    "threejs",
+    "remotion"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

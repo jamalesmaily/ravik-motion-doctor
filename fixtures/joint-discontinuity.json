@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "fps": 10,
+  "frames": [
+    { "joints": { "leftFoot": [0, 0, 0], "spine": [0, 1, 0] }, "contacts": [], "camera": { "position": [0, 2, 5] } },
+    { "joints": { "leftFoot": [0.02, 0, 0], "spine": [0.02, 1, 0] }, "contacts": [], "camera": { "position": [0.1, 2, 5] } },
+    { "joints": { "leftFoot": [0.04, 0, 0], "spine": [1.5, 1, 0] }, "contacts": [], "camera": { "position": [0.2, 2, 5] } },
+    { "joints": { "leftFoot": [0.06, 0, 0], "spine": [1.52, 1, 0] }, "contacts": [], "camera": { "position": [0.3, 2, 5] } }
+  ]
+}

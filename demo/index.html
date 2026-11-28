@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ravik Motion Doctor demo</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #10131a; color: #e8edf5; }
+      body { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+      h1 { margin-bottom: .25rem; }
+      p { color: #b8c3d6; line-height: 1.5; }
+      textarea, pre { box-sizing: border-box; width: 100%; border: 1px solid #35415a; border-radius: 8px; background: #181e2a; color: #e8edf5; padding: 1rem; font: 13px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; }
+      textarea { min-height: 320px; resize: vertical; }
+      button { margin: 1rem 0; padding: .7rem 1rem; border: 0; border-radius: 6px; background: #7dd3fc; color: #07233a; font-weight: 700; cursor: pointer; }
+      .hint { font-size: .9rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Ravik Motion Doctor</h1>
+    <p>Local browser demo. Edit the JSON and run the dependency-free analyzer. Nothing leaves this page.</p>
+    <textarea id="sample" aria-label="Animation JSON">{
+  "fps": 10,
+  "frames": [
+    { "joints": { "leftFoot": [0, 0, 0], "hips": [0, 1, 0] }, "contacts": ["leftFoot"], "camera": { "position": [0, 2, 5] } },
+    { "joints": { "leftFoot": [0.2, 0, 0], "hips": [0.02, 1, 0] }, "contacts": ["leftFoot"], "camera": { "position": [0.1, 2, 5] } },
+    { "joints": { "leftFoot": [0.4, 0, 0], "hips": [0.04, 1, 0] }, "contacts": ["leftFoot"], "camera": { "position": [0.2, 2, 5] } },
+    { "joints": { "leftFoot": [0.6, 0, 0], "hips": [0.06, 1, 0] }, "contacts": ["leftFoot"], "camera": { "position": [0.8, 2, 5] } }
+  ]
+}</textarea>
+    <br>
+    <button id="run" type="button">Analyze sample</button>
+    <pre id="report" aria-live="polite">Ready.</pre>
+    <p class="hint">Tip: foot-slide checks require the same foot to be listed as in contact in consecutive frames.</p>
+    <script src="../src/ravik-motion-doctor.js"></script>
+    <script>
+      const input = document.querySelector("#sample");
+      const output = document.querySelector("#report");
+      document.querySelector("#run").addEventListener("click", () => {
+        try {
+          const report = RavikMotionDoctor.analyze(JSON.parse(input.value));
+          output.textContent = RavikMotionDoctor.formatReport(report);
+        } catch (error) {
+          output.textContent = `JSON error: ${error.message}`;
+        }
+      });
+    </script>
+  </body>
+</html>
